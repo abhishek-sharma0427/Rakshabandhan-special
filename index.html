@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Happy Raksha Bandhan, Dii ❤️</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Raksha Bandhan ❤️</title>
 
   <style>
+
     * {
       box-sizing: border-box;
     }
@@ -15,86 +17,358 @@
       margin: 0;
       min-height: 100vh;
 
-      font-family: "Segoe UI", sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
 
       background: #f8ecd2;
-      color: #5a2418;
+
+      color: #7d1d1d;
 
       display: flex;
       justify-content: center;
       align-items: center;
 
-      padding: 15px;
+      padding: 20px;
     }
 
-    .card {
+
+    /* =====================================================
+       INTRO SCREEN
+       ===================================================== */
+
+    #envelopeScreen {
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 1000;
+
+      background: #f8ecd2;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      overflow-y: auto;
+
+      transition: opacity 0.7s ease;
+    }
+
+
+    .intro-container {
       width: 100%;
+
+      max-width: 480px;
+
+      text-align: center;
+
+      padding: 20px 15px 30px;
+    }
+
+
+    .diya {
+      font-size: 30px;
+
+      margin-bottom: 8px;
+    }
+
+
+    .intro-text {
+      font-size: 24px;
+
+      color: #8b1e1e;
+
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       BABY PHOTO - CENTER OF ENVELOPE
+       ===================================================== */
+
+    .baby-seal {
+      position: absolute;
+
+      left: 50%;
+      top: 58%;
+
+      transform: translate(-50%, -50%);
+
+      width: 135px;
+      height: 112px;
+
+      border-radius: 16px;
+
+      background: #f8ecd2;
+
+      border: 4px solid #b8860b;
+
+      padding: 3px;
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      z-index: 8;
+
+      overflow: hidden;
+
+      box-shadow:
+        0 6px 14px rgba(90, 36, 24, 0.25);
+    }
+
+
+    .baby-seal img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      border-radius: 10px;
+
+      display: block;
+    }
+
+
+    /* =====================================================
+       ENVELOPE
+       ===================================================== */
+
+    .envelope {
+      width: 390px;
+
+      height: 250px;
+
+      max-width: 100%;
+
+      position: relative;
+
+      margin: 0 auto;
+
+      background: #f8dfa8;
+
+      border: 3px solid #b8860b;
+
+      border-radius: 10px;
+
+      overflow: hidden;
+
+      box-shadow:
+        0 12px 28px rgba(90, 36, 24, 0.22);
+    }
+
+
+    /* LEFT FLAP */
+
+    .envelope-left {
+      position: absolute;
+
+      left: 0;
+
+      bottom: 0;
+
+      width: 0;
+
+      height: 0;
+
+      border-left: 193px solid #f5dda9;
+
+      border-top: 123px solid transparent;
+
+      border-bottom: 123px solid transparent;
+
+      z-index: 2;
+    }
+
+
+    /* RIGHT FLAP */
+
+    .envelope-right {
+      position: absolute;
+
+      right: 0;
+
+      bottom: 0;
+
+      width: 0;
+
+      height: 0;
+
+      border-right: 193px solid #f5dda9;
+
+      border-top: 123px solid transparent;
+
+      border-bottom: 123px solid transparent;
+
+      z-index: 2;
+    }
+
+
+    /* BOTTOM FLAP */
+
+    .envelope-bottom {
+      position: absolute;
+
+      left: 0;
+
+      bottom: 0;
+
+      width: 0;
+
+      height: 0;
+
+      border-left: 193px solid transparent;
+
+      border-right: 193px solid transparent;
+
+      border-bottom: 140px solid #efd39a;
+
+      z-index: 3;
+    }
+
+
+    /* TOP FLAP */
+
+    .flap {
+      position: absolute;
+
+      left: 0;
+
+      top: 0;
+
+      width: 0;
+
+      height: 0;
+
+      border-left: 193px solid transparent;
+
+      border-right: 193px solid transparent;
+
+      border-top: 135px solid #e7c474;
+
+      z-index: 6;
+
+      transform-origin: top center;
+
+      transition: transform 0.7s ease;
+    }
+
+
+    /* =====================================================
+       OPEN BUTTON
+       ===================================================== */
+
+    .open-btn {
+      margin-top: 28px;
+
+      padding: 13px 32px;
+
+      border: none;
+
+      border-radius: 30px;
+
+      background: #941f1f;
+
+      color: white;
+
+      font-family: Georgia, serif;
+
+      font-size: 18px;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 5px 12px rgba(90, 36, 24, 0.22);
+
+      transition: 0.25s ease;
+    }
+
+
+    .open-btn:hover {
+      background: #aa2929;
+
+      transform: translateY(-2px);
+    }
+
+
+    .tap-text {
+      margin-top: 12px;
+
+      font-family: "Segoe UI", sans-serif;
+
+      font-size: 13px;
+
+      color: #a06d17;
+    }
+
+
+    /* =====================================================
+       ENVELOPE OPEN ANIMATION
+       ===================================================== */
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+
+    /* =====================================================
+       MAIN MESSAGE CARD
+       ===================================================== */
+
+    #mainCard {
+      width: 100%;
+
       max-width: 420px;
 
       background: #fffaf0;
 
       border: 2px solid #b8860b;
+
       border-radius: 18px;
 
       padding: 25px 20px;
 
       text-align: center;
 
-      box-shadow: 0 8px 25px rgba(90, 36, 24, 0.18);
+      box-shadow:
+        0 8px 25px rgba(90, 36, 24, 0.18);
 
-      position: relative;
+      opacity: 0;
+
+      transform: translateY(20px);
+
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
     }
 
-    /* Traditional corner decorations */
 
-    .corner {
-      position: absolute;
-      font-size: 22px;
-      color: #b8860b;
+    #mainCard.show {
+      opacity: 1;
+
+      transform: translateY(0);
     }
 
-    .top-left {
-      top: 10px;
-      left: 12px;
-    }
 
-    .top-right {
-      top: 10px;
-      right: 12px;
-    }
-
-    .bottom-left {
-      bottom: 10px;
-      left: 12px;
-    }
-
-    .bottom-right {
-      bottom: 10px;
-      right: 12px;
-    }
-
-    /* Diya */
-
-    .diya {
+    .main-diya {
       font-size: 30px;
+
       margin-bottom: 5px;
     }
 
-    /* Heading */
 
     h1 {
       margin: 5px 0;
 
-      font-family: Georgia, serif;
-
-      font-size: 30px;
+      font-size: 29px;
 
       color: #8b1e1e;
     }
 
-    .name {
-      font-family: Georgia, serif;
 
+    .name {
       font-size: 19px;
 
       color: #b8860b;
@@ -102,10 +376,10 @@
       margin-bottom: 18px;
     }
 
-    /* Main Bhawna photo */
 
     .main-photo {
       width: 200px;
+
       height: 200px;
 
       object-fit: cover;
@@ -113,44 +387,40 @@
       border-radius: 50%;
 
       border: 4px solid #b8860b;
+
       outline: 2px solid #8b1e1e;
 
       margin-bottom: 18px;
-
-      box-shadow: 0 5px 15px rgba(90, 36, 24, 0.15);
     }
 
-    /* Personal message */
 
     .message {
-      font-family: Georgia, serif;
-
       font-size: 18px;
 
-      line-height: 1.65;
+      line-height: 1.6;
 
       padding: 16px 10px;
 
       border-top: 1px solid #d6b56a;
+
       border-bottom: 1px solid #d6b56a;
 
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
 
-    /* Rakhi image */
 
-    .rakhi {
-      margin: 8px 0 15px;
-    }
-
-    .rakhi img {
+    .main-rakhi img {
       width: 85px;
+
       height: 60px;
 
       object-fit: contain;
+
+      margin-bottom: 10px;
     }
 
-    /* Music button */
+
+    /* MUSIC */
 
     .music-btn {
       border: none;
@@ -168,25 +438,19 @@
       cursor: pointer;
 
       margin-bottom: 18px;
-
-      transition: 0.2s;
     }
 
-    .music-btn:hover {
-      background: #a52a2a;
-    }
 
-    /* Memories */
+    /* MEMORIES */
 
     .memories-title {
-      font-family: Georgia, serif;
-
       color: #8b1e1e;
 
       font-size: 20px;
 
-      margin: 5px 0 12px;
+      margin-bottom: 12px;
     }
+
 
     .photos {
       display: flex;
@@ -196,8 +460,10 @@
       gap: 10px;
     }
 
+
     .photos img {
-      width: 55%;
+      width: 46%;
+
       height: 120px;
 
       object-fit: cover;
@@ -207,56 +473,157 @@
       border: 2px solid #d6b56a;
     }
 
-    /* Footer */
 
     .footer {
       margin-top: 15px;
-
-      font-family: Georgia, serif;
 
       font-size: 13px;
 
       color: #9a6b18;
     }
 
-    /* Smaller mobile screens */
 
-    @media (max-height: 700px) {
+    /* =====================================================
+       MOBILE
+       ===================================================== */
 
-      .card {
-        padding: 18px 16px;
+    @media (max-width: 500px) {
+
+      body {
+        padding: 10px;
       }
 
-      .diya {
-        font-size: 25px;
+
+      .intro-container {
+        padding: 15px 8px 25px;
       }
 
-      h1 {
-        font-size: 26px;
+
+      .intro-text {
+        font-size: 21px;
+
+        margin-bottom: 20px;
       }
 
-      .main-photo {
-        width: 165px;
-        height: 165px;
 
-        margin-bottom: 12px;
+      .envelope {
+        width: 350px;
+
+        height: 225px;
       }
 
-      .message {
-        font-size: 16px;
 
-        padding: 12px 8px;
+      .envelope-left {
+        border-left-width: 173px;
 
-        margin-bottom: 10px;
+        border-top-width: 111px;
+
+        border-bottom-width: 111px;
       }
 
-      .rakhi img {
-        width: 250px;
-        height: 100px;
+
+      .envelope-right {
+        border-right-width: 173px;
+
+        border-top-width: 111px;
+
+        border-bottom-width: 111px;
       }
 
-      .photos img {
-        height: 120px;
+
+      .envelope-bottom {
+        border-left-width: 173px;
+
+        border-right-width: 173px;
+
+        border-bottom-width: 125px;
+      }
+
+
+      .flap {
+        border-left-width: 173px;
+
+        border-right-width: 173px;
+
+        border-top-width: 120px;
+      }
+
+
+      .baby-seal {
+        width: 125px;
+
+        height: 103px;
+      }
+
+
+      .open-btn {
+        margin-top: 25px;
+
+        font-size: 17px;
+
+        padding: 12px 28px;
+      }
+    }
+
+
+    /* =====================================================
+       SMALL MOBILE
+       ===================================================== */
+
+    @media (max-width: 370px) {
+
+      .intro-text {
+        font-size: 19px;
+      }
+
+
+      .envelope {
+        width: 310px;
+
+        height: 200px;
+      }
+
+
+      .envelope-left {
+        border-left-width: 153px;
+
+        border-top-width: 98px;
+
+        border-bottom-width: 98px;
+      }
+
+
+      .envelope-right {
+        border-right-width: 153px;
+
+        border-top-width: 98px;
+
+        border-bottom-width: 98px;
+      }
+
+
+      .envelope-bottom {
+        border-left-width: 153px;
+
+        border-right-width: 153px;
+
+        border-bottom-width: 110px;
+      }
+
+
+      .flap {
+        border-left-width: 153px;
+
+        border-right-width: 153px;
+
+        border-top-width: 108px;
+      }
+
+
+      .baby-seal {
+        width: 110px;
+
+        height: 90px;
       }
     }
 
@@ -266,45 +633,115 @@
 
 <body>
 
-  <div class="card">
 
-    <!-- Traditional decorations -->
+  <!-- =====================================================
+       INTRO ENVELOPE SCREEN
+       ===================================================== -->
 
-    <div class="corner top-left">✦</div>
-    <div class="corner top-right">✦</div>
+  <div id="envelopeScreen">
 
-    <div class="corner bottom-left">✦</div>
-    <div class="corner bottom-right">✦</div>
+    <div class="intro-container">
 
 
-    <!-- Diya -->
+      <div class="diya">
+        🪔
+      </div>
 
-    <div class="diya">
+
+      <div class="intro-text">
+        Dii ke liye ek chhota sa message ❤️
+      </div>
+
+
+      <!-- ENVELOPE -->
+
+      <div
+        class="envelope"
+        id="envelope"
+      >
+
+
+        <!-- Top flap -->
+
+        <div class="flap"></div>
+
+
+        <!-- Side folds -->
+
+        <div class="envelope-left"></div>
+
+        <div class="envelope-right"></div>
+
+
+        <!-- Bottom fold -->
+
+        <div class="envelope-bottom"></div>
+
+
+        <!-- BABY PHOTO IN CENTER -->
+
+        <div class="baby-seal">
+
+          <img
+            src="images/Baby.jpg"
+            alt="Baby"
+          >
+
+        </div>
+
+
+      </div>
+
+
+      <!-- BUTTON -->
+
+      <button
+        class="open-btn"
+        onclick="openMessage()"
+      >
+        Open Message ❤️
+      </button>
+
+
+      <div class="tap-text">
+        Tap to open
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       MAIN MESSAGE
+       ===================================================== -->
+
+  <div id="mainCard">
+
+
+    <div class="main-diya">
       🪔
     </div>
 
 
-    <!-- Heading -->
-
     <h1>
       Happy Raksha Bandhan ❤️
     </h1>
+
 
     <div class="name">
       Bhawna Dii
     </div>
 
 
-    <!-- Main photo -->
-
     <img
       src="images/Bhawna.jpg"
       alt="Bhawna Dii"
       class="main-photo"
-    />
+    >
 
-
-    <!-- Message -->
 
     <div class="message">
 
@@ -322,69 +759,132 @@
     </div>
 
 
-    <!-- Rakhi -->
+    <!-- RAKHI ON MAIN MESSAGE PAGE -->
 
-    <div class="rakhi">
+    <div class="main-rakhi">
 
       <img
         src="images/Rakhi.jpg"
         alt="Rakhi"
-      />
+      >
 
     </div>
 
 
-    <!-- Music -->
+    <!-- MUSIC -->
 
-    <button class="music-btn" onclick="toggleMusic()">
+    <button
+      class="music-btn"
+      onclick="toggleMusic()"
+    >
       🎵 Play Music
     </button>
 
-    <audio id="bgMusic" loop>
+
+    <audio
+      id="bgMusic"
+      loop
+    >
 
       <source
         src="Audio/Sister song.mp3"
         type="audio/mpeg"
-      />
+      >
 
     </audio>
 
 
-    <!-- Memories -->
+    <!-- MEMORIES -->
 
     <div class="memories-title">
       Our Memories 📸
     </div>
 
+
     <div class="photos">
 
       <img
         src="images/Bhawna1.jpg"
-        alt="Our memory"
-      />
+        alt="Memory"
+      >
 
       <img
         src="images/Bhawna2.jpg"
-        alt="Our memory"
-      />
+        alt="Memory"
+      >
 
     </div>
 
-
-    <!-- Footer -->
 
     <div class="footer">
       शुभ रक्षाबंधन ❤️
     </div>
 
+
   </div>
 
 
+
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
+
   <script>
 
-    const music = document.getElementById("bgMusic");
+    const music =
+      document.getElementById("bgMusic");
 
-    const button = document.querySelector(".music-btn");
+
+    const musicButton =
+      document.querySelector(".music-btn");
+
+
+    function openMessage() {
+
+      const envelope =
+        document.getElementById("envelope");
+
+
+      const screen =
+        document.getElementById("envelopeScreen");
+
+
+      const card =
+        document.getElementById("mainCard");
+
+
+      /*
+        Start envelope animation
+      */
+
+      envelope.classList.add("open");
+
+
+      /*
+        Wait for animation
+      */
+
+      setTimeout(function () {
+
+        screen.style.opacity = "0";
+
+        card.classList.add("show");
+
+
+        /*
+          Remove intro screen
+        */
+
+        setTimeout(function () {
+
+          screen.style.display = "none";
+
+        }, 700);
+
+
+      }, 700);
+
+    }
 
 
     function toggleMusic() {
@@ -393,13 +893,17 @@
 
         music.play();
 
-        button.innerHTML = "⏸ Stop Music";
+        musicButton.innerHTML =
+          "⏸ Stop Music";
 
-      } else {
+      }
+
+      else {
 
         music.pause();
 
-        button.innerHTML = "🎵 Play Music";
+        musicButton.innerHTML =
+          "🎵 Play Music";
 
       }
 
@@ -407,5 +911,7 @@
 
   </script>
 
+
 </body>
+
 </html>
